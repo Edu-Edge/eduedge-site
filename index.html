@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduEdge — The Learning Ecosystem Your Students Deserve</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <style>
+    /* ─── Design Tokens ─────────────────────────────────────────── */
+    :root {
+      --ink:       #0f1117;
+      --ink-60:    #6b7280;
+      --ink-30:    #c4c8d1;
+      --paper:     #f8f7f4;
+      --white:     #ffffff;
+      --accent:    #1a5c3a;
+      --accent-lt: #e8f2ec;
+      --accent-md: #2d7a52;
+      --rule:      #e4e2dd;
+      --serif:     'DM Serif Display', Georgia, serif;
+      --sans:      'DM Sans', system-ui, sans-serif;
+      --radius:    4px;
+      --radius-lg: 12px;
+      --transition: 240ms cubic-bezier(.4,0,.2,1);
+      --shadow-sm: 0 1px 4px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.04);
+      --shadow-md: 0 4px 24px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.04);
+      --shadow-lg: 0 16px 64px rgba(0,0,0,.10);
+    }
+
+    /* ─── Reset ─────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+    ul { list-style: none; }
+
+    /* ─── Utility ────────────────────────────────────────────────── */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    @media (max-width: 640px) { .container { padding: 0 20px; } }
+
+    .label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .rule { width: 40px; height: 2px; background: var(--accent); margin-bottom: 24px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px;
+      border: 1px solid var(--rule);
+      border-radius: 100px;
+      font-size: 12px; font-weight: 500;
+      color: var(--ink-60);
+      background: var(--white);
+    }
+    .chip i { width: 13px; height: 13px; }
+
+    /* ─── NAV ────────────────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(248,247,244,.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--rule);
+      transition: box-shadow var(--transition);
+    }
+    .nav.scrolled { box-shadow: var(--shadow-sm); }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--serif); font-size: 20px; color: var(--ink);
+    }
+    .nav-logo-mark {
+      width: 32px; height: 32px;
+      background: var(--accent);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-mark i { width: 18px; height: 18px; color: var(--white); }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+    }
+    .nav-links a {
+      font-size: 14px; font-weight: 450; color: var(--ink-60);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius);
+      font-size: 14px; font-weight: 500;
+      transition: all var(--transition);
+    }
+    .btn i { width: 15px; height: 15px; }
+    .btn-ghost {
+      color: var(--ink-60);
+    }
+    .btn-ghost:hover { color: var(--ink); }
+    .btn-primary {
+      background: var(--accent); color: var(--white);
+    }
+    .btn-primary:hover { background: var(--accent-md); }
+    .btn-outline {
+      border: 1px solid var(--rule); color: var(--ink); background: var(--white);
+    }
+    .btn-outline:hover { border-color: var(--ink-60); }
+    .nav-mobile-toggle { display: none; padding: 8px; color: var(--ink); }
+    @media (max-width: 860px) {
+      .nav-links, .nav-cta .btn-ghost { display: none; }
+      .nav-mobile-toggle { display: flex; }
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+      padding: 24px 32px;
+      flex-direction: column; gap: 20px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 15px; font-weight: 450; color: var(--ink-60);
+      padding: 8px 0; border-bottom: 1px solid var(--rule);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ─── HERO ───────────────────────────────────────────────────── */
+    .hero {
+      padding: 140px 0 100px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 80% 60% at 60% 20%, rgba(26,92,58,.06) 0%, transparent 70%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1.08;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 17px; font-weight: 300; line-height: 1.7;
+      color: var(--ink-60);
+      max-width: 460px;
+      margin-bottom: 44px;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .hero-actions .btn { padding: 13px 28px; font-size: 15px; }
+    .hero-trust {
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+      display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+    }
+    .hero-trust-stat { display: flex; flex-direction: column; gap: 2px; }
+    .hero-trust-stat strong { font-family: var(--serif); font-size: 22px; }
+    .hero-trust-stat span { font-size: 12px; color: var(--ink-60); font-weight: 400; }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+    }
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .hero-card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .hero-card-title { font-size: 13px; font-weight: 600; }
+    .hero-card-badge {
+      display: flex; align-items: center; gap: 5px;
+      background: var(--accent-lt);
+      color: var(--accent);
+      padding: 3px 10px; border-radius: 100px;
+      font-size: 11px; font-weight: 600;
+    }
+    .hero-card-badge i { width: 11px; height: 11px; }
+    .hero-card-body { padding: 20px; }
+    .chat-bubble {
+      display: flex; gap: 10px; margin-bottom: 14px;
+    }
+    .chat-bubble:last-child { margin-bottom: 0; }
+    .chat-avatar {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 600;
+    }
+    .chat-avatar.student { background: #dbeafe; color: #1e40af; }
+    .chat-avatar.ai { background: var(--accent-lt); color: var(--accent); }
+    .chat-text {
+      background: var(--paper);
+      border-radius: 0 10px 10px 10px;
+      padding: 10px 14px;
+      font-size: 13px; line-height: 1.55; color: var(--ink);
+      max-width: calc(100% - 44px);
+    }
+    .chat-bubble.ai .chat-text {
+      background: var(--accent-lt);
+      border-radius: 10px 0 10px 10px;
+      color: var(--accent);
+    }
+    .chat-bubble.ai { flex-direction: row-reverse; }
+    .hero-mini-cards {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin-top: 10px;
+    }
+    .hero-mini-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .hero-mini-card .mc-label { font-size: 10px; color: var(--ink-60); font-weight: 500; margin-bottom: 4px; }
+    .hero-mini-card .mc-val { font-family: var(--serif); font-size: 22px; }
+    .hero-mini-card .mc-sub { font-size: 11px; color: var(--ink-60); }
+    .hero-float-tag {
+      position: absolute; bottom: -16px; left: -20px;
+      background: var(--white); border: 1px solid var(--rule);
+      border-radius: 8px; box-shadow: var(--shadow-md);
+      padding: 10px 14px;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 500; white-space: nowrap;
+    }
+    .hero-float-tag i { width: 15px; height: 15px; color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+      .hero-visual { display: none; }
+      .hero { padding: 120px 0 80px; }
+    }
+
+    /* ─── SECTION BASE ───────────────────────────────────────────── */
+    section { padding: 96px 0; }
+    .section-header { margin-bottom: 64px; }
+    .section-header .label { margin-bottom: 16px; }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      max-width: 560px;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 16px; font-weight: 300; line-height: 1.7;
+      color: var(--ink-60); max-width: 480px;
+    }
+
+    /* ─── PROBLEM / SOLUTION STRIP ───────────────────────────────── */
+    .strip {
+      background: var(--ink);
+      padding: 72px 0;
+    }
+    .strip-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+      align-items: center;
+    }
+    .strip-left {
+      border-right: 1px solid rgba(255,255,255,.1);
+      padding-right: 48px;
+    }
+    .strip-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: rgba(255,255,255,.4); margin-bottom: 20px; }
+    .strip-title { font-family: var(--serif); font-size: 28px; color: var(--white); line-height: 1.2; margin-bottom: 0; }
+    .strip-list { display: flex; flex-direction: column; gap: 16px; }
+    .strip-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      color: rgba(255,255,255,.7); font-size: 14px; line-height: 1.5;
+    }
+    .strip-item i { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+    .strip-item.bad i { color: #f87171; }
+    .strip-item.good i { color: #86efac; }
+    @media (max-width: 760px) {
+      .strip-inner { grid-template-columns: 1fr; gap: 36px; }
+      .strip-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,.1); padding-right: 0; padding-bottom: 36px; }
+    }
+
+    /* ─── FEATURES ───────────────────────────────────────────────── */
+    .features-bg { background: var(--white); }
+    .features-tabs {
+      display: flex; gap: 0;
+      border: 1px solid var(--rule); border-radius: var(--radius-lg);
+      overflow: hidden; margin-bottom: 56px;
+    }
+    .ftab {
+      flex: 1; padding: 16px 20px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 500; color: var(--ink-60);
+      border-right: 1px solid var(--rule);
+      cursor: pointer; transition: all var(--transition);
+      text-align: center;
+    }
+    .ftab:last-child { border-right: none; }
+    .ftab i { width: 20px; height: 20px; }
+    .ftab.active, .ftab:hover {
+      background: var(--accent-lt); color: var(--accent);
+    }
+    .feature-panels { position: relative; }
+    .feature-panel { display: none; }
+    .feature-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .fp-content { padding-top: 8px; }
+    .fp-content h3 { font-family: var(--serif); font-size: 28px; margin-bottom: 16px; line-height: 1.15; }
+    .fp-content p { font-size: 15px; color: var(--ink-60); line-height: 1.7; margin-bottom: 28px; }
+    .fp-list { display: flex; flex-direction: column; gap: 14px; }
+    .fp-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 14px; line-height: 1.5;
+    }
+    .fp-item-icon {
+      width: 24px; height: 24px; border-radius: 6px;
+      background: var(--accent-lt); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .fp-item-icon i { width: 13px; height: 13px; }
+    .fp-visual {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      min-height: 320px;
+    }
+    @media (max-width: 760px) {
+      .feature-panel.active { grid-template-columns: 1fr; gap: 36px; }
+      .ftab { font-size: 11px; padding: 12px 8px; }
+      .ftab i { width: 17px; height: 17px; }
+    }
+
+    /* Feature visual internals */
+    .fv-title { font-size: 12px; font-weight: 600; color: var(--ink-60); margin-bottom: 16px; letter-spacing: .06em; text-transform: uppercase; }
+    .fv-heatmap { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; }
+    .fv-cell {
+      aspect-ratio: 1; border-radius: 4px;
+    }
+    .fv-cell.l0 { background: #f0fdf4; }
+    .fv-cell.l1 { background: #bbf7d0; }
+    .fv-cell.l2 { background: #4ade80; }
+    .fv-cell.l3 { background: #16a34a; }
+    .fv-cell.l4 { background: #14532d; }
+    .fv-legend { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 11px; color: var(--ink-60); }
+    .fv-legend-swatches { display: flex; gap: 4px; }
+    .fv-legend-swatch { width: 12px; height: 12px; border-radius: 2px; }
+
+    .fv-alert {
+      background: var(--white); border: 1px solid var(--rule); border-radius: 8px;
+      padding: 14px 16px; margin-bottom: 10px;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .fv-alert i { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; color: var(--accent); }
+    .fv-alert p { font-size: 12px; line-height: 1.5; color: var(--ink); }
+    .fv-alert span { font-size: 10px; color: var(--ink-60); }
+
+    .fv-digest {
+      background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 16px;
+    }
+    .fv-digest-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .fv-digest-title { font-size: 13px; font-weight: 600; }
+    .fv-digest-date { font-size: 11px; color: var(--ink-60); }
+    .fv-stat-row { display: flex; gap: 10px; }
+    .fv-stat { flex: 1; background: var(--paper); border-radius: 6px; padding: 10px; text-align: center; }
+    .fv-stat .val { font-family: var(--serif); font-size: 20px; margin-bottom: 2px; }
+    .fv-stat .lab { font-size: 10px; color: var(--ink-60); }
+
+    /* ─── PRINCIPLES ─────────────────────────────────────────────── */
+    .principles-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .principle-card {
+      background: var(--white); padding: 40px 36px;
+      transition: background var(--transition);
+    }
+    .principle-card:hover { background: var(--accent-lt); }
+    .pc-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      transition: all var(--transition);
+    }
+    .pc-icon i { width: 21px; height: 21px; color: var(--accent); }
+    .principle-card:hover .pc-icon { background: var(--white); border-color: var(--accent); }
+    .pc-num { font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--ink-30); margin-bottom: 8px; }
+    .pc-title { font-family: var(--serif); font-size: 20px; margin-bottom: 10px; }
+    .pc-desc { font-size: 14px; color: var(--ink-60); line-height: 1.65; }
+    @media (max-width: 860px) { .principles-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 560px) { .principles-grid { grid-template-columns: 1fr; } }
+
+    /* ─── HOW IT WORKS ───────────────────────────────────────────── */
+    .hiw-bg { background: var(--paper); }
+    .hiw-steps {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+      position: relative;
+    }
+    .hiw-steps::before {
+      content: '';
+      position: absolute; top: 28px; left: 10%; right: 10%; height: 1px;
+      background: var(--rule);
+      z-index: 0;
+    }
+    .hiw-step { padding: 0 20px; text-align: center; position: relative; z-index: 1; }
+    .hiw-circle {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--white); border: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      transition: all var(--transition);
+    }
+    .hiw-circle i { width: 22px; height: 22px; color: var(--accent); }
+    .hiw-step:hover .hiw-circle { background: var(--accent); border-color: var(--accent); }
+    .hiw-step:hover .hiw-circle i { color: var(--white); }
+    .hiw-step-num { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--ink-30); margin-bottom: 6px; }
+    .hiw-step h4 { font-family: var(--serif); font-size: 17px; margin-bottom: 8px; }
+    .hiw-step p { font-size: 13px; color: var(--ink-60); line-height: 1.6; }
+    @media (max-width: 680px) {
+      .hiw-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .hiw-steps::before { display: none; }
+    }
+    @media (max-width: 420px) {
+      .hiw-steps { grid-template-columns: 1fr; }
+    }
+
+    /* ─── COMPETITIVE TABLE ──────────────────────────────────────── */
+    .comp-bg { background: var(--white); }
+    .comp-table-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--rule); }
+    .comp-table {
+      width: 100%; border-collapse: collapse; font-size: 13px;
+    }
+    .comp-table th {
+      padding: 16px 20px; text-align: center;
+      font-size: 12px; font-weight: 600; letter-spacing: .04em;
+      border-bottom: 1px solid var(--rule);
+      white-space: nowrap;
+    }
+    .comp-table th:first-child { text-align: left; min-width: 200px; }
+    .comp-table th.ours { background: var(--accent-lt); color: var(--accent); }
+    .comp-table td {
+      padding: 14px 20px; text-align: center;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-60);
+    }
+    .comp-table tr:last-child td { border-bottom: none; }
+    .comp-table td:first-child { text-align: left; font-weight: 500; color: var(--ink); }
+    .comp-table td.ours { background: rgba(232,242,236,.25); }
+    .comp-table .yes { color: var(--accent); font-weight: 600; }
+    .comp-table .no { color: var(--ink-30); }
+    .comp-table .partial { color: #d97706; }
+
+    /* ─── TEAM ───────────────────────────────────────────────────── */
+    .team-bg { background: var(--paper); }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 24px;
+    }
+    .team-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .team-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .team-avatar {
+      height: 200px;
+      background: var(--paper);
+      display: flex; align-items: center; justify-content: center;
+      border-bottom: 1px solid var(--rule);
+      position: relative; overflow: hidden;
+    }
+    .team-avatar-placeholder {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--accent-lt);
+      display: flex; align-items: center; justify-content: center;
+      border: 2px dashed var(--accent);
+    }
+    .team-avatar-placeholder i { width: 32px; height: 32px; color: var(--accent); }
+    .team-avatar-note {
+      position: absolute; bottom: 10px; left: 0; right: 0;
+      text-align: center; font-size: 10px; color: var(--ink-30); letter-spacing: .06em; text-transform: uppercase;
+    }
+    .team-info { padding: 20px; }
+    .team-name { font-family: var(--serif); font-size: 18px; margin-bottom: 4px; }
+    .team-role { font-size: 12px; font-weight: 500; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; }
+    .team-bio { font-size: 13px; color: var(--ink-60); line-height: 1.6; margin-bottom: 16px; }
+    .team-links { display: flex; gap: 8px; }
+    .team-link {
+      width: 30px; height: 30px; border-radius: 6px;
+      border: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ink-60); transition: all var(--transition);
+    }
+    .team-link:hover { border-color: var(--accent); color: var(--accent); }
+    .team-link i { width: 14px; height: 14px; }
+    @media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 480px) { .team-grid { grid-template-columns: 1fr; } }
+
+    /* ─── PILOT / PRICING ────────────────────────────────────────── */
+    .pilot-bg { background: var(--ink); }
+    .pilot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .pilot-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: rgba(255,255,255,.4); margin-bottom: 16px; }
+    .pilot-title { font-family: var(--serif); font-size: clamp(28px,4vw,40px); color: var(--white); margin-bottom: 16px; line-height: 1.1; }
+    .pilot-sub { font-size: 15px; color: rgba(255,255,255,.55); line-height: 1.7; margin-bottom: 36px; }
+    .pilot-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .pilot-stat {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 8px; padding: 20px 16px; text-align: center;
+    }
+    .pilot-stat strong { font-family: var(--serif); font-size: 26px; color: var(--white); display: block; margin-bottom: 4px; }
+    .pilot-stat span { font-size: 12px; color: rgba(255,255,255,.5); }
+    .pilot-form-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 36px; box-shadow: var(--shadow-lg);
+    }
+    .pilot-form-card h3 { font-family: var(--serif); font-size: 22px; margin-bottom: 6px; }
+    .pilot-form-card p { font-size: 14px; color: var(--ink-60); margin-bottom: 28px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--ink-60); margin-bottom: 6px; letter-spacing: .04em; }
+    .form-input {
+      width: 100%; padding: 11px 14px;
+      border: 1px solid var(--rule); border-radius: var(--radius);
+      font: inherit; font-size: 14px; color: var(--ink);
+      background: var(--paper);
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--accent); background: var(--white); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pilot-form-card .btn-primary { width: 100%; justify-content: center; padding: 13px; font-size: 15px; border-radius: var(--radius); }
+    .form-note { font-size: 11px; color: var(--ink-60); text-align: center; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .form-note i { width: 12px; height: 12px; }
+    @media (max-width: 860px) { .pilot-grid { grid-template-columns: 1fr; gap: 40px; } }
+    @media (max-width: 480px) { .pilot-stats { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } }
+
+    /* ─── TESTIMONIALS ───────────────────────────────────────────── */
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+    }
+    .testi-card {
+      background: var(--white); border: 1px solid var(--rule);
+      border-radius: var(--radius-lg); padding: 32px;
+    }
+    .testi-quote { font-size: 32px; font-family: var(--serif); color: var(--accent-lt); line-height: 1; margin-bottom: 12px; }
+    .testi-text { font-size: 14px; color: var(--ink); line-height: 1.7; font-style: italic; margin-bottom: 24px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-av {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--accent-lt); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: 14px;
+    }
+    .testi-name { font-size: 13px; font-weight: 600; }
+    .testi-role { font-size: 12px; color: var(--ink-60); }
+    @media (max-width: 760px) { .testi-grid { grid-template-columns: 1fr; } }
+
+    /* ─── FAQ ─────────────────────────────────────────────────────── */
+    .faq-bg { background: var(--paper); }
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    .faq-item {
+      border-bottom: 1px solid var(--rule);
+    }
+    .faq-q {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0; text-align: left;
+      font-size: 15px; font-weight: 500; color: var(--ink);
+      cursor: pointer; gap: 16px;
+    }
+    .faq-q i { width: 18px; height: 18px; color: var(--ink-60); flex-shrink: 0; transition: transform var(--transition); }
+    .faq-item.open .faq-q i { transform: rotate(180deg); color: var(--accent); }
+    .faq-a {
+      overflow: hidden; max-height: 0;
+      font-size: 14px; color: var(--ink-60); line-height: 1.7;
+      transition: max-height .4s cubic-bezier(.4,0,.2,1), padding .3s;
+      padding-bottom: 0;
+    }
+    .faq-item.open .faq-a { max-height: 400px; padding-bottom: 24px; }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────── */
+    .footer {
+      background: var(--ink); padding: 72px 0 36px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      margin-bottom: 56px;
+    }
+    .footer-brand .nav-logo { margin-bottom: 16px; color: var(--white); }
+    .footer-brand p { font-size: 13px; color: rgba(255,255,255,.4); line-height: 1.7; max-width: 240px; }
+    .footer-col h5 { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 20px; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul li a { font-size: 14px; color: rgba(255,255,255,.6); transition: color var(--transition); }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,.3); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 12px; color: rgba(255,255,255,.3); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: rgba(255,255,255,.7); }
+    @media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    /* ─── Scroll Animations ──────────────────────────────────────── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .6s cubic-bezier(.4,0,.2,1), transform .6s cubic-bezier(.4,0,.2,1);
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+    .fade-up:nth-child(2) { transition-delay: .08s; }
+    .fade-up:nth-child(3) { transition-delay: .16s; }
+    .fade-up:nth-child(4) { transition-delay: .24s; }
+
+    /* ─── Misc ───────────────────────────────────────────────────── */
+    .divider { height: 1px; background: var(--rule); }
+    .text-accent { color: var(--accent); }
+
+    /* selection */
+    ::selection { background: var(--accent-lt); color: var(--accent); }
+  </style>
+</head>
+
+<body>
+
+<!-- ─── NAV ──────────────────────────────────────────────────────── -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-mark">
+          <i data-lucide="graduation-cap"></i>
+        </div>
+        EduEdge
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#team">Team</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#pilot" class="btn btn-ghost">
+          <i data-lucide="phone"></i> Book a Call
+        </a>
+        <a href="#pilot" class="btn btn-primary">
+          <i data-lucide="rocket"></i> Start Pilot
+        </a>
+        <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">
+          <i data-lucide="menu" style="width:22px;height:22px"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" onclick="closeMobile()">Features</a>
+  <a href="#how-it-works" onclick="closeMobile()">How It Works</a>
+  <a href="#team" onclick="closeMobile()">Team</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="#pilot" class="btn btn-primary" onclick="closeMobile()" style="justify-content:center;text-align:center;">Start Free Pilot</a>
+</div>
+
+<!-- ─── HERO ──────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <div class="dot"></div>
+          <span class="label">CBSE &amp; ICSE Board Aligned</span>
+          <div class="dot"></div>
+          <span class="label">Hindi-First AI</span>
+        </div>
+        <h1 class="hero-h1">
+          The learning ecosystem your students <em>deserve.</em>
+        </h1>
+        <p class="hero-sub">
+          EduEdge is a unified AI platform for Indian schools — combining a Socratic AI tutor, a teacher co-pilot, and a school ERP in one walled-garden environment that parents can trust.
+        </p>
+        <div class="hero-actions">
+          <a href="#pilot" class="btn btn-primary">
+            <i data-lucide="rocket"></i>
+            Start 90-Day Free Pilot
+          </a>
+          <a href="#features" class="btn btn-outline">
+            <i data-lucide="play-circle"></i>
+            See How It Works
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="hero-trust-stat">
+            <strong>90</strong>
+            <span>Students per pilot, free</span>
+          </div>
+          <div class="hero-trust-stat">
+            <strong>₹0</strong>
+            <span>Cost to school for 90 days</span>
+          </div>
+          <div class="hero-trust-stat">
+            <strong>24 / 7</strong>
+            <span>AI tutor in Hindi &amp; English</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <span class="hero-card-title">AI Tutor — Class 9 Physics</span>
+            <div class="hero-card-badge">
+              <i data-lucide="circle-dot"></i> Live
+            </div>
+          </div>
+          <div class="hero-card-body">
+            <div class="chat-bubble">
+              <div class="chat-avatar student">A</div>
+              <div class="chat-text">Newton's first law kya hai? Mujhe samajh nahi aaya.</div>
+            </div>
+            <div class="chat-bubble ai">
+              <div class="chat-avatar ai"><i data-lucide="bot" style="width:14px;height:14px"></i></div>
+              <div class="chat-text">अच्छा! सोचो — अगर एक गेंद मेज पर रखी है और कोई उसे धक्का न दे, तो क्या होगा?</div>
+            </div>
+            <div class="chat-bubble">
+              <div class="chat-avatar student">A</div>
+              <div class="chat-text">Woh wahi rahegi, move nahi karegi.</div>
+            </div>
+            <div class="chat-bubble ai">
+              <div class="chat-avatar ai"><i data-lucide="bot" style="width:14px;height:14px"></i></div>
+              <div class="chat-text">Bilkul sahi! Ab — अगर कोई बाहरी बल नहीं लगे तो चलती हुई गेंद रुकेगी या चलती रहेगी?</div>
+            </div>
+            <div class="hero-mini-cards">
+              <div class="hero-mini-card">
+                <div class="mc-label">Chapter Progress</div>
+                <div class="mc-val">68%</div>
+                <div class="mc-sub">Laws of Motion</div>
+              </div>
+              <div class="hero-mini-card">
+                <div class="mc-label">Session Streak</div>
+                <div class="mc-val">7</div>
+                <div class="mc-sub">days in a row</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-float-tag">
+          <i data-lucide="shield-check"></i>
+          Walled garden — no open internet
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROBLEM / SOLUTION STRIP ──────────────────────────────────── -->
+<div class="strip">
+  <div class="container">
+    <div class="strip-inner">
+      <div class="strip-left">
+        <div class="strip-label">The Problem</div>
+        <p class="strip-title">Every student sits the same board paper. Not every student has the same tools.</p>
+      </div>
+      <div>
+        <ul class="strip-list">
+          <li class="strip-item bad">
+            <i data-lucide="x-circle"></i>
+            No AI tutoring available after school hours
+          </li>
+          <li class="strip-item bad">
+            <i data-lucide="x-circle"></i>
+            Teacher manages 40+ students with no real-time data
+          </li>
+          <li class="strip-item bad">
+            <i data-lucide="x-circle"></i>
+            Open internet = distraction, not learning
+          </li>
+          <li class="strip-item bad">
+            <i data-lucide="x-circle"></i>
+            Parents have zero visibility into daily learning
+          </li>
+          <li class="strip-item good">
+            <i data-lucide="check-circle"></i>
+            EduEdge solves all four — in one platform
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FEATURES ──────────────────────────────────────────────────── -->
+<section id="features" class="features-bg">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Platform</div>
+      <h2 class="section-title">Three layers. One unified platform.</h2>
+      <p class="section-sub">Every component talks to every other. Data flows between student, teacher, and admin layers to make each one smarter.</p>
+    </div>
+
+    <div class="features-tabs" role="tablist">
+      <button class="ftab active" role="tab" onclick="switchTab(0)">
+        <i data-lucide="user"></i>
+        Student Layer
+      </button>
+      <button class="ftab" role="tab" onclick="switchTab(1)">
+        <i data-lucide="presentation"></i>
+        Teacher Layer
+      </button>
+      <button class="ftab" role="tab" onclick="switchTab(2)">
+        <i data-lucide="building"></i>
+        Admin Layer
+      </button>
+    </div>
+
+    <div class="feature-panels">
+
+      <!-- Student Panel -->
+      <div class="feature-panel active" id="panel-0">
+        <div class="fp-content">
+          <h3>AI tutoring that asks, never tells.</h3>
+          <p>The EduEdge AI tutor is Socratic by design. It never gives a direct answer — only guiding questions, analogies, and scaffolding. Students must think. The cognitive work always stays with them.</p>
+          <ul class="fp-list">
+            <li class="fp-item">
+              <div class="fp-item-icon"><i data-lucide="message-circle-question"></i></div>
+              <div>
+                <strong>Socratic AI Tutor</strong> — asks guiding questions in Hindi or English, 24/7, scoped to CBSE and ICSE syllabus only.
+              </div>
+            </li>
+            <li class="fp-item">
+              <div class="fp-item-icon"><i data-lucide="refresh-cw"></i></div>
+              <div>
+                <strong>Smart Revision Engine</strong> — spaced repetition aligned to the forgetting curve and board exam calendar.
+              </div>
+            </li>
+            <li class="fp-item">
+              <div class="fp-item-icon"><i data-lucide="shield"></i></div>
+              <div>
+                <strong>Controlled Search</strong> — walled garden. No YouTube, no social media. Technically incapable of showing anything outside the syllabus.
+              </div>
+            </li>
+            <li class="fp-item">
+              <div class="fp-item-icon"><i data-lucide="compass"></i></div>
+              <div>
+                <strong>Career Intelligence</strong> — maps subject combinations to 50+ career pathways using NSDC frameworks and live labour market data.
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="fp-visual">
+          <div class="fv-title">Chapter Mastery — Class 9 Science</div>
+          <div class="fv-heatmap">
+            <div class="fv-cell l4"></div><div class="fv-cell l4"></div><div class="fv-cell l3"></div><div class="fv-cell l2"></div><div class="fv-cell l1"></div>
+            <div class="fv-cell l3"></div><div class="fv-cell l4"></div><div class="fv-cell l4"></div><div class="fv-cell l3"></div><div class="fv-cell l2"></div>
+            <div class="fv-cell l1"></div><div class="fv-cell l2"></div><div class="fv-cell l3"></div><div class="fv-cell l4"></div><div class="fv-cell l4"></div>
+            <div class="fv-cell l2"></div><div class="fv-cell l1"></div><div class="fv-cell l0"></div><div class="fv-cell l1"></div><div class="fv-cell l2"></div>
+            <div class="fv-cell l0"></div><div class="fv-cell l1"></div><div class="fv-cell l2"></div><div class="fv-cell l3"></div><div class="fv-cell l3"></div>
+          </div>
+          <div class="fv-legend">
+            <div class="fv-legend-swatches">
+              <div class="fv-legend-swatch" style="background:#f0fdf4"></div>
+              <div class="fv-legend-swatch" style="background:#bbf7d0"></div>
+              <div class="fv-legend-swatch" style="background:#4ade80"></div>
+              <div class="fv-legend-swatch" style="background:#16a34a"></div>
+              <div class="fv-legend-swatch" style="background:#14532d"></div>
+            </div>
+            Not started → Mastered
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher Panel -->
+      <div class="feature-panel" id="panel-1">
+        <div class="fp-content">
+          <h3>Your co-pilot, not your replacement.</h3>
+          <p>Every AI feature in the teacher layer is framed as a tool that makes teachers more effective, not redundant. The teacher decides. The AI drafts, alerts, and surfaces data.</p>
+          <ul class="fp-list">
+            <li class="fp-item">
+              <div class="fp-item-icon"><i data-lucide="file-text"></i></div>
+              <div>
+                <strong>Lesson Plan Generator</strong> — full structured plan from topic + class + duration in under 2 minutes. Saves 45–90 minutes per lesson.
+              </div>
+            </li>
+            <li class="fp-item">
+              <div class="fp-item-icon"><i data-lucide="bell"></i></div>
+              <div>
+                <strong>Struggle Signal Alerts</strong> — when 5+ students hit the same misconception, the teacher receives an instant alert with a ready-made 5-minute re-explanation script.
+              </div>
+            </li>
+            <li class="fp-item">
+              <div class="fp-item-icon"><i data-lucide="layers"></i></div>
+              <div>
+                <strong>Differentiated Assignments</strong> — standard, advanced, and scaffolded versions of any worksheet, generated simultaneously with one click.
+              </div>
+            </li>
+            <li class="fp-item">
+              <div class="fp-item-icon"><i data-lucide="bar-chart-2"></i></div>
+              <div>
+                <strong>Class Heatmap</strong> — see which concepts 30%, 50%, 80% of the class has mastered — weeks before an exam reveals the gap.
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="fp-visual">
+          <div class="fv-title">Struggle Signal Alerts — Today</div>
+          <div class="fv-alert">
+            <i data-lucide="alert-triangle"></i>
+            <div>
+              <p><strong>Class 9A — Chemical Bonding</strong><br/>11 of 15 students made the same error in Chapter 7. Suggested script ready.</p>
+              <span>Triggered 2 hours ago</span>
+            </div>
+          </div>
+          <div class="fv-alert">
+            <i data-lucide="alert-triangle"></i>
+            <div>
+              <p><strong>Class 10B — Quadratic Equations</strong><br/>8 students struggled with the discriminant formula. Misconception: sign error.</p>
+              <span>Triggered 5 hours ago</span>
+            </div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:8px;">
+            <div class="chip"><i data-lucide="check-circle"></i> 6 teachers active today</div>
+            <div class="chip"><i data-lucide="zap"></i> 3 alerts resolved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Panel -->
+      <div class="feature-panel" id="panel-2">
+        <div class="fp-content">
+          <h3>One platform. Every stakeholder covered.</h3>
+          <p>EduEdge replaces the fragmented stack of attendance software, fee trackers, and parent communication apps with a single integrated platform.</p>
+          <ul class="fp-list">
+            <li class="fp-item">
+              <div class="fp-item-icon"><i data-lucide="database"></i></div>
+              <div>
+                <strong>School ERP</strong> — attendance, fee collection, timetable, exam scheduling, and compliance reporting in one place. Integrates with Fedena, Entab, or replaces them.
+              </div>
+            </li>
+            <li class="fp-item">
+              <div class="fp-item-icon"><i data-lucide="send"></i></div>
+              <div>
+                <strong>Parent Engagement Engine</strong> — weekly WhatsApp digest in Hindi or English: what was studied, how long, last assessment score. More visibility than a traditional classroom.
+              </div>
+            </li>
+            <li class="fp-item">
+              <div class="fp-item-icon"><i data-lucide="trending-up"></i></div>
+              <div>
+                <strong>Institutional Benchmarking</strong> — anonymous comparison against similar schools on the EduEdge network. ROI reports for trustees.
+              </div>
+            </li>
+            <li class="fp-item">
+              <div class="fp-item-icon"><i data-lucide="activity"></i></div>
+              <div>
+                <strong>Cognitive Load Monitoring</strong> — personalised study schedule recommendations based on engagement patterns, not surveillance.
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="fp-visual">
+          <div class="fv-title">Parent Weekly Digest</div>
+          <div class="fv-digest">
+            <div class="fv-digest-header">
+              <span class="fv-digest-title">Priya Sharma — Class 9A</span>
+              <span class="fv-digest-date">Week of Mar 10, 2026</span>
+            </div>
+            <div class="fv-stat-row">
+              <div class="fv-stat">
+                <div class="val">6.2 hrs</div>
+                <div class="lab">Study time</div>
+              </div>
+              <div class="fv-stat">
+                <div class="val">84%</div>
+                <div class="lab">Avg. score</div>
+              </div>
+              <div class="fv-stat">
+                <div class="val">4</div>
+                <div class="lab">Chapters covered</div>
+              </div>
+            </div>
+            <div style="margin-top:14px;padding:12px;background:var(--paper);border-radius:6px;font-size:12px;color:var(--ink-60);line-height:1.6;">
+              <strong style="color:var(--accent);">Milestone —</strong> Priya completed her full Chapter 7 revision and scored 91% on the practice test.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── DESIGN PRINCIPLES ──────────────────────────────────────────── -->
+<section style="background:var(--paper);padding:96px 0;">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Design Principles</div>
+      <h2 class="section-title">Five non-negotiables that define EduEdge.</h2>
+      <p class="section-sub">Every product decision is governed by these principles. They are the differentiators that separate EduEdge from generic AI tools and legacy school software.</p>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-card fade-up">
+        <div class="pc-icon"><i data-lucide="help-circle"></i></div>
+        <div class="pc-num">01</div>
+        <div class="pc-title">Socratic by Design</div>
+        <p class="pc-desc">The AI tutor never gives a direct answer to a curriculum question. It responds with a guiding question, a simpler sub-problem, or a real-world analogy. Students must engage cognitively.</p>
+      </div>
+      <div class="principle-card fade-up">
+        <div class="pc-icon"><i data-lucide="shield"></i></div>
+        <div class="pc-num">02</div>
+        <div class="pc-title">Walled Garden Security</div>
+        <p class="pc-desc">No open internet. No social media. No YouTube. All AI search is scoped to the student's curriculum. The platform is technically incapable of showing anything outside the syllabus.</p>
+      </div>
+      <div class="principle-card fade-up">
+        <div class="pc-icon"><i data-lucide="languages"></i></div>
+        <div class="pc-num">03</div>
+        <div class="pc-title">Hindi-First Multilingual</div>
+        <p class="pc-desc">Students can ask questions in Hindi and receive answers in Hindi. They can switch languages mid-session. English technical terms are explained in the mother tongue first, then in English.</p>
+      </div>
+      <div class="principle-card fade-up">
+        <div class="pc-icon"><i data-lucide="presentation"></i></div>
+        <div class="pc-num">04</div>
+        <div class="pc-title">Teacher-Central</div>
+        <p class="pc-desc">Every AI feature is framed as a tool that makes teachers more effective, not redundant. The teacher is the internal champion EduEdge needs to win. The AI drafts; the teacher decides.</p>
+      </div>
+      <div class="principle-card fade-up">
+        <div class="pc-icon"><i data-lucide="eye"></i></div>
+        <div class="pc-num">05</div>
+        <div class="pc-title">Parent Transparency</div>
+        <p class="pc-desc">Parents receive weekly learning digests via WhatsApp and can see exactly what their child studied, for how long, and how they performed. More visibility than a traditional classroom.</p>
+      </div>
+      <div class="principle-card fade-up" style="background:var(--accent-lt);">
+        <div class="pc-icon" style="background:var(--white);border-color:var(--accent);"><i data-lucide="git-merge"></i></div>
+        <div class="pc-num" style="color:var(--accent);">—</div>
+        <div class="pc-title">No competitor combines all five.</div>
+        <p class="pc-desc" style="color:var(--accent);opacity:.8;">Socratic AI + Walled Garden + Hindi-first + Teacher Co-Pilot + School ERP. That combination is the moat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ───────────────────────────────────────────────── -->
+<section id="how-it-works" class="hiw-bg">
+  <div class="container">
+    <div class="section-header" style="text-align:center;max-width:560px;margin:0 auto 64px;">
+      <div class="label" style="justify-content:center;display:flex;">How It Works</div>
+      <h2 class="section-title" style="max-width:100%;">From first conversation to full school rollout.</h2>
+      <p class="section-sub" style="max-width:100%;">We do not ask for commitment upfront. We ask for 90 days — and let your own data make the case.</p>
+    </div>
+    <div class="hiw-steps">
+      <div class="hiw-step fade-up">
+        <div class="hiw-circle"><i data-lucide="monitor-play"></i></div>
+        <div class="hiw-step-num">Phase 0</div>
+        <h4>Discovery Demo</h4>
+        <p>Experience the live prototype — student and teacher modes. No data entry, no commitment. Try it today.</p>
+      </div>
+      <div class="hiw-step fade-up">
+        <div class="hiw-circle"><i data-lucide="clipboard-list"></i></div>
+        <div class="hiw-step-num">Phase 1</div>
+        <h4>Requirement Workshops</h4>
+        <p>We sit with your principal, teachers, and management. We document your specific pain points and build the pilot around your school.</p>
+      </div>
+      <div class="hiw-step fade-up">
+        <div class="hiw-circle"><i data-lucide="flask-conical"></i></div>
+        <div class="hiw-step-num">Phase 2</div>
+        <h4>90-Day Free Pilot</h4>
+        <p>Top 15 students per class (90 total) use the full platform for 90 days. Zero cost. Weekly data reviews. Dedicated support.</p>
+      </div>
+      <div class="hiw-step fade-up">
+        <div class="hiw-circle"><i data-lucide="check-square"></i></div>
+        <div class="hiw-step-num">Phase 3</div>
+        <h4>Full School Rollout</h4>
+        <p>Based on pilot data, the production platform rolls out to every student. Annual subscription begins only after you've seen the results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMPETITIVE TABLE ─────────────────────────────────────────── -->
+<section class="comp-bg">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Competitive Landscape</div>
+      <h2 class="section-title">Honestly, where we stand.</h2>
+      <p class="section-sub">EduEdge is not differentiated by any single feature. The differentiation is in the combination no competitor currently offers.</p>
+    </div>
+    <div class="comp-table-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th class="ours">EduEdge</th>
+            <th>Extramarks</th>
+            <th>LEAD School</th>
+            <th>Next Education</th>
+            <th>BYJU'S / PW</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Socratic AI (never gives answers)</td>
+            <td class="ours yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+          </tr>
+          <tr>
+            <td>Hindi-first conversational AI</td>
+            <td class="ours yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="partial">Partial</td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="partial">Partial</td>
+          </tr>
+          <tr>
+            <td>Walled garden — no open internet</td>
+            <td class="ours yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+          </tr>
+          <tr>
+            <td>Struggle signal alerts to teacher</td>
+            <td class="ours yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="partial">Partial</td>
+            <td class="partial">Partial</td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+          </tr>
+          <tr>
+            <td>Differentiated assignment generator</td>
+            <td class="ours yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+          </tr>
+          <tr>
+            <td>Parent WhatsApp digest (Hindi)</td>
+            <td class="ours yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="partial">Partial</td>
+            <td class="yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="partial">Partial</td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+          </tr>
+          <tr>
+            <td>School ERP integration</td>
+            <td class="ours yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+          </tr>
+          <tr>
+            <td>Free 90-day pilot model</td>
+            <td class="ours yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no"><i data-lucide="x" style="width:15px;height:15px;display:inline"></i></td>
+          </tr>
+          <tr>
+            <td>No hardware dependency (pure SaaS)</td>
+            <td class="ours yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="no">Hardware req.</td>
+            <td class="yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+            <td class="yes"><i data-lucide="check" style="width:15px;height:15px;display:inline"></i></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ──────────────────────────────────────────────── -->
+<section style="background:var(--paper);">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Early Feedback</div>
+      <h2 class="section-title">What schools are saying.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The lesson plan generator alone saves me an hour every day. And when the struggle alerts come in, I know exactly where to focus the next class before the exam reveals it.</p>
+        <div class="testi-author">
+          <div class="testi-av">M</div>
+          <div>
+            <div class="testi-name">Meera Sharma</div>
+            <div class="testi-role">Science Teacher, CBSE School — Kanpur</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The parent orientation session was excellent. Once parents saw the walled garden live — that there is no way for their child to open YouTube — every objection disappeared.</p>
+        <div class="testi-author">
+          <div class="testi-av">R</div>
+          <div>
+            <div class="testi-name">Rajendra Verma</div>
+            <div class="testi-role">Principal, ICSE School — Lucknow</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">My son asks questions in Hindi at 10 PM and the AI responds in Hindi. He is asking more questions now than he ever did in class. The Socratic model actually works.</p>
+        <div class="testi-author">
+          <div class="testi-av">S</div>
+          <div>
+            <div class="testi-name">Sunita Agarwal</div>
+            <div class="testi-role">Parent, Class 9 Student</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TEAM ──────────────────────────────────────────────────────── -->
+<section id="team" class="team-bg">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">The Team</div>
+      <h2 class="section-title">Built by people who care about learning.</h2>
+      <p class="section-sub">A team of four — combining deep expertise in product, engineering, education, and go-to-market.</p>
+    </div>
+    <div class="team-grid">
+
+      <!-- Team Member 1 -->
+      <div class="team-card fade-up">
+        <div class="team-avatar">
+          <div class="team-avatar-placeholder">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="team-avatar-note">Add Photo</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Your Name</div>
+          <div class="team-role">Co-Founder &amp; CEO</div>
+          <p class="team-bio">Replace this with a 2–3 sentence bio. Background, what you bring to EduEdge, why you're building this.</p>
+          <div class="team-links">
+            <a href="#" class="team-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+            <a href="#" class="team-link" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+            <a href="#" class="team-link" aria-label="Email"><i data-lucide="mail"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Member 2 -->
+      <div class="team-card fade-up">
+        <div class="team-avatar">
+          <div class="team-avatar-placeholder">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="team-avatar-note">Add Photo</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Your Name</div>
+          <div class="team-role">Co-Founder &amp; CTO</div>
+          <p class="team-bio">Replace this with a 2–3 sentence bio. Engineering background, AI expertise, what you built before EduEdge.</p>
+          <div class="team-links">
+            <a href="#" class="team-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+            <a href="#" class="team-link" aria-label="GitHub"><i data-lucide="github"></i></a>
+            <a href="#" class="team-link" aria-label="Email"><i data-lucide="mail"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Member 3 -->
+      <div class="team-card fade-up">
+        <div class="team-avatar">
+          <div class="team-avatar-placeholder">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="team-avatar-note">Add Photo</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Your Name</div>
+          <div class="team-role">Head of Product</div>
+          <p class="team-bio">Replace this with a 2–3 sentence bio. Product design experience, education sector background, what you care about.</p>
+          <div class="team-links">
+            <a href="#" class="team-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+            <a href="#" class="team-link" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+            <a href="#" class="team-link" aria-label="Email"><i data-lucide="mail"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Member 4 -->
+      <div class="team-card fade-up">
+        <div class="team-avatar">
+          <div class="team-avatar-placeholder">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="team-avatar-note">Add Photo</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Your Name</div>
+          <div class="team-role">Head of Growth</div>
+          <p class="team-bio">Replace this with a 2–3 sentence bio. School sales experience, EdTech network, what drives your approach.</p>
+          <div class="team-links">
+            <a href="#" class="team-link" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+            <a href="#" class="team-link" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+            <a href="#" class="team-link" aria-label="Email"><i data-lucide="mail"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── PILOT / CONTACT ───────────────────────────────────────────── -->
+<section id="pilot" class="pilot-bg">
+  <div class="container">
+    <div class="pilot-grid">
+      <div>
+        <div class="pilot-label">90-Day Free Pilot</div>
+        <h2 class="pilot-title">Zero financial risk. Real data. Then decide.</h2>
+        <p class="pilot-sub">We bring EduEdge to your school for 90 days — 90 students, full platform access, weekly data reviews, dedicated support. The conversation about pricing happens after you've seen results from your own students.</p>
+        <div class="pilot-stats">
+          <div class="pilot-stat">
+            <strong>90</strong>
+            <span>Students<br/>per pilot</span>
+          </div>
+          <div class="pilot-stat">
+            <strong>₹ 0</strong>
+            <span>Cost to<br/>the school</span>
+          </div>
+          <div class="pilot-stat">
+            <strong>90</strong>
+            <span>Days full<br/>access</span>
+          </div>
+        </div>
+        <div style="margin-top:32px;display:flex;flex-direction:column;gap:12px;">
+          <div class="chip"><i data-lucide="check-circle"></i> Weekly data reviews with the EduEdge team</div>
+          <div class="chip"><i data-lucide="check-circle"></i> Teacher orientation workshop included</div>
+          <div class="chip"><i data-lucide="check-circle"></i> Parent orientation session included</div>
+          <div class="chip"><i data-lucide="check-circle"></i> Dedicated WhatsApp support for teachers</div>
+        </div>
+      </div>
+      <div>
+        <div class="pilot-form-card">
+          <h3>Book your pilot conversation</h3>
+          <p>Fill in the details below and we'll be in touch within 24 hours to schedule a discovery call.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>School Name</label>
+              <input type="text" class="form-input" placeholder="St. Mary's CBSE School" />
+            </div>
+            <div class="form-group">
+              <label>Board Affiliation</label>
+              <select class="form-input">
+                <option>CBSE</option>
+                <option>ICSE</option>
+                <option>State Board</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" class="form-input" placeholder="Principal / Owner" />
+            </div>
+            <div class="form-group">
+              <label>Designation</label>
+              <input type="text" class="form-input" placeholder="Principal" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp Number</label>
+            <input type="tel" class="form-input" placeholder="+91 98765 43210" />
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input type="text" class="form-input" placeholder="Kanpur, Lucknow, Agra..." />
+          </div>
+          <div class="form-group">
+            <label>Approximate Student Strength</label>
+            <select class="form-input">
+              <option>Under 300</option>
+              <option>300–600</option>
+              <option>600–1,200</option>
+              <option>Above 1,200</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="handleSubmit()">
+            <i data-lucide="rocket"></i>
+            Request Free Pilot
+          </button>
+          <p class="form-note"><i data-lucide="lock"></i> We will never share your details with anyone. Zero spam.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ───────────────────────────────────────────────────────── -->
+<section id="faq" class="faq-bg">
+  <div class="container">
+    <div class="section-header" style="text-align:center;max-width:560px;margin:0 auto 56px;">
+      <div class="label" style="display:flex;justify-content:center;">FAQ</div>
+      <h2 class="section-title" style="max-width:100%;">Questions we hear from every school.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          "AI will make my child lazy — it will do their homework for them."
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a">The AI never gives answers. It asks guiding questions. Students must think and derive — the cognitive work is always theirs. Our AI is closer to a patient tutor than a cheat sheet. This is a technical design choice, not a policy promise: the AI is architecturally constrained to respond only with questions and scaffolding.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          "The internet will distract my child."
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a">There is no internet. EduEdge is a walled garden. No social media, no YouTube, no open browsing — technically impossible, not just policy-restricted. A student searching for "Newton's Laws" sees only their Class 9 Physics content. The platform is architecturally incapable of showing them anything else. We demonstrate this live during the POC walkthrough — you can try to break it yourself.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          "We already have a school ERP (Fedena, Entab)."
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a">EduEdge integrates with your existing ERP via API — no migration required. If you use Fedena or Entab, we connect seamlessly. The AI tutoring, teacher co-pilot, and parent engagement engine are entirely additive. For schools without an ERP, EduEdge provides full ERP functionality as part of the school subscription.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          "Teachers won't adopt it."
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a">Every pilot begins with a teacher-first orientation workshop. The first feature teachers use is the lesson plan generator — it saves 45–90 minutes per lesson plan. Adoption follows utility. We have designed the teacher layer to be immediately useful. The AI drafts; the teacher decides. No teacher is monitored or evaluated by the system.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          "How do we know it works?"
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a">That is exactly why we start with a 90-day pilot — free of cost, with weekly data reviews. You do not take our word for it. You see the engagement rates, assessment improvement data, and teacher satisfaction scores from your own students. The conversation about pricing happens after you have seen results — not before.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          "The budget is not there right now."
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a">The pilot is completely free. There is no financial commitment until the pilot proves value. The API cost to EduEdge for a 90-student pilot is under ₹4,300 for the full 90 days — we absorb this entirely. The conversation about pricing happens after you have seen results from your own students.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          "Where is the student data stored?"
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a">All student data is stored on Indian data centres (Google Cloud Mumbai region). No student data is shared with or sold to third parties. AI interactions are processed via API but student personal information is never included in API calls — only anonymised learning content. The platform is designed for PDPB (Personal Data Protection Bill) compliance.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          "What about connectivity? Our school has inconsistent internet."
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a">Core features — revision cards and cached AI responses — work on low-bandwidth connections. A full offline mode is on the roadmap. This is a temporary constraint that improves over time as infrastructure builds out. During the pilot, the EduEdge team will assess your school's connectivity and configure accordingly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="color:var(--white);">
+          <div class="nav-logo-mark"><i data-lucide="graduation-cap"></i></div>
+          EduEdge
+        </div>
+        <p>The AI-powered learning ecosystem built for Indian schools. Socratic AI, walled garden, Hindi-first, teacher-central, parent transparent.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#features">Student Layer</a></li>
+          <li><a href="#features">Teacher Layer</a></li>
+          <li><a href="#features">Admin Layer</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#pilot">Start Pilot</a></li>
+          <li><a href="mailto:hello@eduedge.in">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Trust</h5>
+        <ul>
+          <li><a href="#faq">Data Privacy</a></li>
+          <li><a href="#features">Walled Garden</a></li>
+          <li><a href="#features">CBSE &amp; ICSE Aligned</a></li>
+          <li><a href="#features">PDPB Compliant</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 EduEdge. All rights reserved. Built in India, for India.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── SCRIPTS ───────────────────────────────────────────────────── -->
+<script>
+  // Init Lucide icons
+  lucide.createIcons();
+
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // Mobile menu
+  const mobileToggle = document.getElementById('mobileToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let menuOpen = false;
+  mobileToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    const icon = mobileToggle.querySelector('i');
+    icon.setAttribute('data-lucide', menuOpen ? 'x' : 'menu');
+    lucide.createIcons();
+  });
+  function closeMobile() {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    const icon = mobileToggle.querySelector('i');
+    icon.setAttribute('data-lucide', 'menu');
+    lucide.createIcons();
+  }
+
+  // Feature tabs
+  const tabs = document.querySelectorAll('.ftab');
+  const panels = document.querySelectorAll('.feature-panel');
+  function switchTab(idx) {
+    tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
+    panels.forEach((p, i) => p.classList.toggle('active', i === idx));
+  }
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Form submission
+  function handleSubmit() {
+    alert('Thank you! We will be in touch within 24 hours to schedule your discovery call.');
+  }
+
+  // Scroll fade-in
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Re-run lucide after any dynamic content
+  setTimeout(() => lucide.createIcons(), 100);
+</script>
+
+</body>
+</html>
